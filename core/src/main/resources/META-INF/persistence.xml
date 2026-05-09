@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+    <persistence-unit name="UniBankPU" transaction-type="JTA">
+        <jta-data-source>lk_jiat_unibank</jta-data-source>
+        <shared-cache-mode>NONE</shared-cache-mode>
+
+        <!-- Entity Classes -->
+        <class>lk.jiat.unibank.core.model.Branch</class>
+        <class>lk.jiat.unibank.core.model.User</class>
+        <class>lk.jiat.unibank.core.model.Account</class>
+        <class>lk.jiat.unibank.core.model.Transaction</class>
+        <class>lk.jiat.unibank.core.model.InterestRate</class>
+
+        <properties>
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+            <property name="jakarta.persistence.sharedCache.mode" value="NONE"/>
+            <property name="eclipselink.cache.shared.default" value="false"/>
+        </properties>
+
+    </persistence-unit>
+</persistence>
